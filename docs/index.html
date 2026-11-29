@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vessel — iOS 容器管理工具</title>
+<meta name="description" content="Vessel 是一款纯客户端 iOS 运维工具，通过 SSH/SFTP 直连服务器，管理 Docker 容器、数据库与文件。无需服务端 Agent，不依赖 Web 面板。">
+<link rel="icon" href="app-icon.png">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #071631;
+  --navy: #0a1f44;
+  --blue: #4da3ff;
+  --cyan: #8cc6ff;
+  --text: #eaf2ff;
+  --muted: #9db4d4;
+  --line: rgba(255,255,255,.12);
+  --card: rgba(255,255,255,.055);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* 顶部导航 */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(7,22,49,.78);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1080px;
+  margin: auto;
+  padding: 13px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: .3px; }
+.brand img { width: 30px; height: 30px; border-radius: 7px; }
+.nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--muted); }
+.nav-links a:hover { color: var(--text); }
+
+/* 首屏 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 86px 24px 96px;
+  text-align: center;
+  background: radial-gradient(1000px 620px at 50% -10%, rgba(77,163,255,.22), transparent 65%), linear-gradient(180deg, #0a1f44, #071631);
+}
+.app-icon {
+  width: 128px;
+  height: 128px;
+  border-radius: 28px;
+  display: block;
+  margin: 0 auto 28px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.14);
+}
+.badge {
+  display: inline-block;
+  padding: 5px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.hero h1 {
+  font-size: clamp(46px, 8vw, 74px);
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, #fff, #9dc9ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tagline { font-size: clamp(18px, 3vw, 23px); color: var(--cyan); font-weight: 600; margin-bottom: 16px; }
+.hero .desc { max-width: 620px; margin: 0 auto 32px; color: var(--muted); font-size: 16px; }
+.cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn-primary { background: linear-gradient(135deg, #4da3ff, #2f7fe0); color: #fff; box-shadow: 0 10px 26px rgba(47,127,224,.35); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(47,127,224,.5); }
+.btn-ghost { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.04); }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+/* 通用区块 */
+section { max-width: 1080px; margin: auto; padding: 84px 24px; }
+.sec-head { text-align: center; margin-bottom: 50px; }
+.sec-head .kicker { font-size: 13px; color: var(--blue); letter-spacing: 2px; font-weight: 700; }
+.sec-head h2 { font-size: clamp(28px, 5vw, 40px); margin: 10px 0 12px; letter-spacing: -.5px; }
+.sec-head p { color: var(--muted); max-width: 580px; margin: auto; }
+
+/* 三大模块 */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px;
+  transition: transform .25s, border-color .25s, background .25s;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(77,163,255,.4); background: rgba(77,163,255,.07); }
+.card .ico {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: rgba(77,163,255,.14);
+  display: grid; place-items: center; margin-bottom: 18px;
+}
+.card .ico svg { width: 24px; height: 24px; stroke: var(--blue); }
+.card h3 { font-size: 20px; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+.card ul { list-style: none; font-size: 14px; color: var(--muted); }
+.card li { padding-left: 18px; position: relative; margin-bottom: 7px; }
+.card li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+/* 设计理念 */
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.trait {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 22px; border: 1px solid var(--line);
+  border-radius: 14px; background: rgba(255,255,255,.03);
+}
+.trait .n { font-size: 13px; color: var(--blue); font-weight: 700; flex: 0 0 auto; margin-top: 4px; }
+.trait h4 { font-size: 16px; margin-bottom: 5px; }
+.trait p { font-size: 14px; color: var(--muted); }
+
+/* 安装步骤 */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+.step {
+  position: relative; padding: 28px 24px 24px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+}
+.step::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; top: -16px; left: 24px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--blue); color: var(--bg); font-weight: 800;
+  display: grid; place-items: center;
+}
+.step h4 { margin: 8px 0 8px; font-size: 17px; }
+.step p { font-size: 14px; color: var(--muted); }
+.note {
+  margin-top: 24px; padding: 16px 20px;
+  border-left: 3px solid var(--blue);
+  background: rgba(77,163,255,.07);
+  border-radius: 0 10px 10px 0;
+  color: var(--muted); font-size: 14px;
+}
+
+/* 页脚 */
+footer { border-top: 1px solid var(--line); padding: 36px 24px; text-align: center; color: var(--muted); font-size: 14px; }
+footer a { color: var(--cyan); }
+footer .fp { margin-top: 8px; }
+
+@media (max-width: 900px) {
+  .grid, .steps { grid-template-columns: 1fr; }
+  .traits { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hero { padding: 64px 20px 72px; }
+  section { padding: 64px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><img src="app-icon.png" alt="Vessel 图标"> Vessel</div>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#design">设计理念</a>
+      <a href="#install">安装</a>
+      <a href="https://github.com/ying-zi/Vessel">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="app-icon" src="app-icon.png" alt="Vessel App 图标">
+  <span class="badge">iOS · 版本 1.0.0</span>
+  <h1>Vessel</h1>
+  <p class="tagline">把服务器装进口袋</p>
+  <p class="desc">Vessel 是一款纯客户端 iOS 运维工具。通过 SSH 与 SFTP 直连裸服务器，管理 Docker 容器、数据库与文件——无需在服务器上安装任何 Agent，也不依赖 Web 面板。</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/ying-zi/Vessel/releases/tag/v1.0.0">下载 v1.0.0 IPA</a>
+    <a class="btn btn-ghost" href="https://github.com/ying-zi/Vessel">查看源代码</a>
+  </div>
+</header>
+
+<main>
+  <section id="features">
+    <div class="sec-head">
+      <div class="kicker">核心功能</div>
+      <h2>三件事，做到位</h2>
+      <p>容器、数据库、文件——日常运维最常用的能力，集中在一个原生 iOS 应用里。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="1.5"/><rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>
+        </div>
+        <h3>容器管理</h3>
+        <p>直接操作远程 Docker，从列表到细节都能掌控。</p>
+        <ul>
+          <li>容器列表、状态与详情</li>
+          <li>实时日志与交互式终端</li>
+          <li>Docker Compose 文件编辑与部署</li>
+          <li>编排服务的图形化单服务编辑</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        </div>
+        <h3>数据库</h3>
+        <p>连接、查询、观察，一个界面完成。</p>
+        <ul>
+          <li>多种数据库连接管理</li>
+          <li>SQL 查询执行与结果统计</li>
+          <li>查询历史与结果导出</li>
+          <li>实例状态与进程查看</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        </div>
+        <h3>文件管理</h3>
+        <p>基于 SFTP 的远程文件工作台。</p>
+        <ul>
+          <li>目录浏览与文件操作</li>
+          <li>上传、下载与进度显示</li>
+          <li>远程文本编辑</li>
+          <li>文件信息与权限查看</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="design">
+    <div class="sec-head">
+      <div class="kicker">设计理念</div>
+      <h2>克制，但好用</h2>
+      <p>不追求成为完整的运维平台，只把最常用的操作做得顺手。</p>
+    </div>
+    <div class="traits">
+      <div class="trait"><span class="n">01</span><div><h4>纯客户端</h4><p>所有能力都在 App 内完成，服务器上无需部署任何服务端程序。</p></div></div>
+      <div class="trait"><span class="n">02</span><div><h4>SSH 直连</h4><p>通过 SSH / SFTP 与服务器通信，复用系统已有的登录凭据与权限体系。</p></div></div>
+      <div class="trait"><span class="n">03</span><div><h4>原生体验</h4><p>SwiftUI 构建，遵循 iOS 交互习惯，切换与弹层保持一致。</p></div></div>
+      <div class="trait"><span class="n">04</span><div><h4>中文本地化</h4><p>界面提供简体中文与英文，跟随系统或手动切换。</p></div></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="sec-head">
+      <div class="kicker">开始使用</div>
+      <h2>三步装好</h2>
+      <p>当前版本以未签名 IPA 形式发布，可通过侧载工具安装到 iPhone。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>获取安装包</h4><p>在 GitHub Releases 下载 v1.0.0 的 IPA 文件。</p></div>
+      <div class="step"><h4>侧载到设备</h4><p>使用 AltStore、SideStore 等工具将 IPA 安装到 iPhone。</p></div>
+      <div class="step"><h4>添加服务器</h4><p>填入 SSH 地址与凭据即可连接，开始管理容器、数据库与文件。</p></div>
+    </div>
+    <div class="note">IPA 未签名，需要通过侧载工具安装；首次使用请在 App 内添加服务器连接。</div>
+  </section>
+</main>
+
+<footer>
+  <div>Vessel — 通过 SSH 直连服务器的 iOS 容器管理工具</div>
+  <div class="fp"><a href="https://github.com/ying-zi/Vessel">GitHub 仓库</a> · <a href="https://github.com/ying-zi/Vessel/releases/tag/v1.0.0">下载 v1.0.0</a></div>
+</footer>
+
+</body>
+</html>
