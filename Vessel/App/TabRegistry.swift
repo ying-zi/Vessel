@@ -32,8 +32,6 @@ final class ModuleVisibility: ObservableObject {
     @Published private(set) var enabled: Set<ModuleID> = []
 
     private init() {
-        // 清理历史残留：终端曾作为"终端界面"开关存在于模块体系，现已移除该标识。
-        store.removeObject(forKey: keyPrefix + "terminalUI")
         // 设置页恒开；内容模块读持久化状态，未设置过默认开启。
         // 全关是合法终态（进终端），不再强制兜底开 Docker。
         var set: Set<ModuleID> = [.settings]

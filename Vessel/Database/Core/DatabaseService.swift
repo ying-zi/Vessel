@@ -633,7 +633,7 @@ final class DatabaseService {
     }
 
     /// 重置管理员口令。成功后同步写回凭据覆盖层，保证本次会话与下次发现都使用新口令。
-    /// - mysql/mariadb：`ALTER USER` 改 root@localhost 与 root@% 两个常见 host；旧版本回退 SET PASSWORD。
+    /// - mysql/mariadb：`ALTER USER` 改 root@localhost 与 root@% 两个常见 host。
     /// - postgresql：`ALTER USER ... PASSWORD`。
     /// - mongodb：admin 库 `changeUserPassword`。
     /// - redis：`CONFIG SET requirepass`（同时 CONFIG REWRITE 尝试持久化）。
@@ -697,7 +697,7 @@ final class DatabaseService {
         }
     }
 
-    // MARK: - MySQL / PostgreSQL 服务器状态（t1.98）
+    // MARK: - MySQL / PostgreSQL 服务器状态
 
     /// 读取 MySQL / PostgreSQL 服务器状态：版本/运行时间/连接数等摘要 + 进程列表 + 慢查询探测。
     /// 全部是只读查询，命令用固定 SQL（无外部输入），口令由 mysqlBase/psqlBase 经环境变量注入。

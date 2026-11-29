@@ -158,9 +158,8 @@ struct ResourceRingsView: View {
         if let paren = text.firstIndex(of: "(") {
             text = String(text[..<paren]).trimmingCharacters(in: .whitespaces)
         }
-        // 用正则把「数字 + 单位（含单复数）」整体替换，避免逐个字符串替换时
-        // 先替换单数把它们变成 "秒s" 这类残留（曾导致运行时长后面多一个字母 s）。
-        // 单位从长到短排列，正则一次匹配整个单词边界，单复数都覆盖。
+        // 用正则把「数字 + 单位（含单复数）」整体替换，单位从长到短排列，
+        // 一次匹配整个单词边界，单复数都覆盖。
         let unitMap: [String: String] = [
             "months": L10n.t("months"), "month": L10n.t("months"),
             "weeks": L10n.t("weeks"), "week": L10n.t("weeks"),

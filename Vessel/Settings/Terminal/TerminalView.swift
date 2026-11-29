@@ -48,11 +48,9 @@ private final class EnglishKeyboardTerminalView: SwiftTerm.TerminalView {
         return super.textInputMode
     }
 
-    /// 编辑菜单完全交给 SwiftTerm 系统默认实现，不碰 canPerformAction / editMenu。
-    /// t1.75 用 method swizzling 本地化导致复制粘贴菜单全部消失（致命回归）；
-    /// t1.76 改 override editMenu 又因 SwiftTerm 1.2.1 父类无可 override 的 editMenu
-    /// 属性而编译失败。系统标准编辑菜单标题固定跟随 developmentRegion，App 内切语言
-    /// 改不了——这是系统级限制。功能优先，保持原生菜单（英文但复制粘贴完整可用）。
+    /// 编辑菜单交给 SwiftTerm 系统默认实现，不碰 canPerformAction / editMenu。
+    /// 系统标准编辑菜单标题固定跟随 developmentRegion，App 内切语言无法改变，
+    /// 保持原生菜单以确保复制粘贴功能完整可用。
 }
 
 /// SwiftTerm 官方 TerminalView 的 SwiftUI 包装。
@@ -245,8 +243,7 @@ struct TerminalView: View {
             .accessibilityLabel(showFontPanel ? L10n.t("Hide Font Size") : L10n.t("Font Size"))
         }
         // 右上角按钮拆成独立 ToolbarItem，由 iOS 26 工具栏按标准 tap 宽度排成玻璃胶囊，
-        // 与文件页 / 容器页右上角一致——过去塞进一个 HStack(spacing:14) 里，裸 Image
-        // 没有系统按钮的标准宽度，两个箭头显得挤在一起。
+        // 与文件页 / 容器页右上角一致，由系统按标准 tap 宽度排布。
         ToolbarItem(placement: .topBarTrailing) {
             // 全形态统一：右上角恒定一个「重新连接」圆形箭头。
             // SSH 是整个 App 的生命线，断开会导致全局失效，故不再把「断开/连接」

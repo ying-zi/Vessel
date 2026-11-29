@@ -10,10 +10,7 @@ import Combine
 final class LocalizationStore: ObservableObject {
     static let shared = LocalizationStore()
 
-    /// 当前**生效**的语言包 id（en / zh-Hans / 自定义 id）。切换语言时即时更新，
-    /// 并通过 revision 驱动视图树重建，让所有 L10n.t() 立即重算。
-    /// 之前切中文闪退的真正根因是中文包字典重复 key（t1.72 已修），并非视图重建，
-    /// 故可安全地恢复即时切换。
+    /// 当前生效的语言包 id（en / zh-Hans / 自定义 id）。
     @Published private(set) var currentID: String = "en"
     /// 兼容旧调用：与 currentID 保持一致（Picker 也可绑定它）。
     @Published private(set) var selectedID: String = "en"

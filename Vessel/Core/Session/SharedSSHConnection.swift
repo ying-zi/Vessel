@@ -9,7 +9,7 @@ enum RemotePrivilege: String {
 }
 
 /// 全局共享的 SSH 连接：供 Docker / 内置终端等模块复用同一条已认证连接。
-/// 文件模块保持自己独立的 SFTP 连接，不受此处改动影响（已完工模块不做回归风险改造）。
+/// 文件模块保持自己独立的 SFTP 连接。
 @MainActor
 final class SharedSSHConnection: ObservableObject {
     static let shared = SharedSSHConnection()

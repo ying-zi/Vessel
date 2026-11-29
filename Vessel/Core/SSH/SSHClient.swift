@@ -269,10 +269,7 @@ private final class PromiseGate {
     }
 }
 
-/// 在途命令注册表。取代原先只存一条命令的单槽位：
-/// 单槽位下并发的第二条命令会覆盖第一条，父通道错误只能通知到最后一条，
-/// 前面的命令只能干等超时（Docker 并发拉数据时必然踩雷）。
-/// 现在父通道级错误广播给所有在途 gate；每条命令自己的子通道错误仍只影响自己。
+/// 在途命令注册表。父通道级错误广播给所有在途 gate；每条命令自己的子通道错误仍只影响自己。
 private final class GateRegistry {
     private let lock = NSLock()
     private var gates: [ObjectIdentifier: PromiseGate] = [:]

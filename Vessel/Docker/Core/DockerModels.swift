@@ -772,7 +772,7 @@ enum ComposeGenerator {
     }
 }
 
-// MARK: - 编排配置图形化表单（t1.100）
+// MARK: - 编排配置图形化表单
 
 /// 从 `docker compose config --format json` 解析出的单个服务可编辑表单。
 /// 只承载常见字段；复杂字段（healthcheck/deploy/labels 等）不在此结构，写回时原样保留在 JSON 字典里。

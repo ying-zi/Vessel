@@ -383,7 +383,7 @@ struct ComposeProjectDetailView: View {
     }
 }
 
-// MARK: - 编排图形化编辑器（t1.100）
+// MARK: - 编排图形化编辑器
 
 /// 把 `docker compose config --format json` 解析成表单，改完写回并 up -d。
 /// 只管常见字段（镜像/重启/端口/挂载/环境变量/网络）；healthcheck、deploy 等复杂项

@@ -87,7 +87,7 @@ struct DatabaseConnection: Identifiable, Codable, Equatable {
     /// Web 管理界面地址（如 phpMyAdmin / Adminer / pgAdmin）。可选，仅远程连接填写。
     var webURL: String?
 
-    /// 实例来源，默认远程以兼容历史持久化数据。
+    /// 实例来源，默认为远程连接。
     var source: DatabaseSource = .remote
     /// 容器内实例：目标容器 ID/名称，命令统一走 `docker exec`。
     var containerID: String?
@@ -421,7 +421,7 @@ struct RedisConfigSnapshot: Hashable {
     var passwordSet = false
 }
 
-// MARK: - MySQL / PostgreSQL 服务器状态（t1.98）
+// MARK: - MySQL / PostgreSQL 服务器状态
 
 /// 一条状态项（SHOW GLOBAL STATUS / SELECT 的结果行）。
 struct DatabaseStatusItem: Identifiable, Hashable {

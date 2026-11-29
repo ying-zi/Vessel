@@ -44,11 +44,8 @@ struct FileBrowserView: View {
 
     var body: some View {
         Group {
-            // 只要配置了服务器且未连接失败，就固定呈现 NavigationStack：连接过程与
-            // 目录加载都由页内同一段加载态承接。过去在 TabView 根层另放一段 spinner，
-            // 会被系统套上材质圆角块（浅灰方块），且冷启动时与页内「加载中…」形成两段
-            // 动画跳变。现在根层只有这一分支，加载态与列表同处 NavigationStack 内，
-            // 背景与底色完全一致，从连接到出列表只有一次连续过渡。
+            // 配置了服务器且未连接失败时固定呈现 NavigationStack，连接与目录加载
+            // 都由页内同一段加载态承接，从连接到出列表连续过渡。
             if model.hasConfiguredServer && !model.connectionFailed {
                 NavigationStack(path: $model.navPath) {
                     DirectoryPage(
@@ -165,7 +162,7 @@ struct FileBrowserView: View {
                 }
 
                 if progress.totalBytes > 0 {
-                    // 字节级进度：这是用户能看到的连续进度，修复过去进度条一直空白的问题。
+                    // 字节级连续进度。
                     ProgressView(value: Double(progress.transferredBytes),
                                  total: Double(progress.totalBytes))
                         .progressViewStyle(.linear)
@@ -1307,7 +1304,7 @@ private struct CompressSheet: View {
                     }
                 }
                 Section {
-                    // 实时预览：切换后缀或改名时立即更新，彻底消除「选了 zip 却是 .tar.gz」的误解。
+                    // 后缀变化时实时更新完整文件名预览。
                     LabeledContent(L10n.t("File Name")) {
                         Text(finalName)
                             .foregroundStyle(.secondary)

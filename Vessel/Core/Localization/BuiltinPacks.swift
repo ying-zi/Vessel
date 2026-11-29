@@ -877,7 +877,7 @@ enum BuiltinPacks {
         d["Containers"] = "容器"
         d["Saved from a container"] = "从容器生成"
         d["The template is saved on this device and can be found under My templates."] = "模板保存在本机，可在「我的模板」中找到。"
-        // t1.97：SQL/命令执行页——执行历史 / 结果导出 / 耗时统计
+        // SQL/命令执行页——执行历史 / 结果导出 / 耗时统计
         d["Export as TSV"] = "导出为 TSV"
         d["Export as CSV"] = "导出为 CSV"
         d["Execution history"] = "执行历史"
@@ -889,7 +889,7 @@ enum BuiltinPacks {
         d["This removes all saved statements on this device. It cannot be undone."] = "将删除本机保存的所有语句，且无法撤销。"
         d["%@ rows"] = "%@ 行"
         d["%@ ms"] = "%@ 毫秒"
-        // t1.98：MySQL / PostgreSQL 服务器状态 + 进程 + 慢查询探测
+        // MySQL / PostgreSQL 服务器状态 + 进程 + 慢查询探测
         d["Server status is available only for MySQL and PostgreSQL"] = "服务器状态仅支持 MySQL 与 PostgreSQL"
         d["Could not read slow query setting. Check server permissions."] = "无法读取慢查询设置，请检查服务器权限。"
         d["Slow query log is off. Enable slow_query_log on the server to record slow queries."] = "慢查询日志未开启。需在服务器上启用 slow_query_log 才会记录慢查询。"
@@ -906,13 +906,13 @@ enum BuiltinPacks {
         d["Calls"] = "调用次数"
         d["Process list"] = "进程列表"
         d["Query"] = "查询"
-        // t1.99 Web 管理界面跳转
+        // Web 管理界面跳转
         d["Web UI URL (optional)"] = "Web 管理界面地址（可选）"
         d["Web management interface"] = "Web 管理界面"
         d["Optional. Enter the http(s) address of phpMyAdmin, Adminer, pgAdmin, etc. Opens in Safari."] = "可选。填写 phpMyAdmin、Adminer、pgAdmin 等的 http(s) 地址，将在 Safari 中打开。"
         d["Web UI URL must start with http:// or https://"] = "Web 管理界面地址必须以 http:// 或 https:// 开头"
         d["Open web management UI"] = "打开 Web 管理界面"
-        // t1.100 编排图形化编辑器
+        // 编排图形化编辑器
         d["Visual editor"] = "图形化编辑"
         d["Loading compose config…"] = "正在加载编排配置…"
         d["Could not load"] = "无法加载"

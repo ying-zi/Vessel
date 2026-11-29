@@ -290,7 +290,7 @@ private struct InstanceAdminSection: View {
                     Label(L10n.t("Config & persistence"), systemImage: "slider.horizontal.3")
                 }
             }
-            // t1.98：MySQL / PostgreSQL 状态 + 进程 + 慢查询探测（Redis 走上面的配置页）。
+            // MySQL / PostgreSQL 状态 + 进程 + 慢查询探测（Redis 走上面的配置页）。
             if conn.kind == .mysql || conn.kind == .postgresql {
                 NavigationLink {
                     DatabaseStatusView(conn: conn)
@@ -298,7 +298,7 @@ private struct InstanceAdminSection: View {
                     Label(L10n.t("Server status"), systemImage: "chart.bar.doc.horizontal")
                 }
             }
-            // t1.99：Web 管理界面（远程连接配置了 http(s) URL 才显示；容器实例为内存态无 URL）。
+            // Web 管理界面（远程连接配置了 http(s) URL 才显示；容器实例为内存态无 URL）。
             if let webURL = conn.validWebURL {
                 Button { showWebUI = true } label: {
                     Label(L10n.t("Open web management UI"), systemImage: "safari")
@@ -1784,7 +1784,7 @@ struct QueryView: View {
     @State private var isRunning = false
     @State private var copied = false
     @State private var showDangerConfirm = false
-    /// t1.97：执行历史 / 耗时 / 行数统计
+    /// 执行历史 / 耗时 / 行数统计
     @State private var showHistory = false
     @State private var lastDurationMs = 0
     @State private var lastRowCount = 0
@@ -1863,7 +1863,7 @@ struct QueryView: View {
                         }
                     } else if let result {
                         VStack(spacing: 0) {
-                            // t1.97：结果统计条——行数 + 耗时，纯展示不参与滚动。
+                            // 结果统计条——行数 + 耗时，纯展示不参与滚动。
                             QueryResultStatsView(rowCount: result.rows.count, durationMs: lastDurationMs)
                             QueryResultView(result: result)
                         }
@@ -2023,7 +2023,7 @@ struct QueryView: View {
     }
 }
 
-// MARK: - 执行历史（t1.97）
+// MARK: - 执行历史
 
 /// 一条执行历史。只存语句与元信息——**不存密码/凭据**（连接仅记 id + 名称）。
 struct QueryHistoryEntry: Codable, Identifiable, Hashable {
@@ -2226,7 +2226,7 @@ struct QueryHistoryView: View {
     }
 }
 
-// MARK: - MySQL / PostgreSQL 服务器状态（t1.98）
+// MARK: - MySQL / PostgreSQL 服务器状态
 
 /// 服务器状态页：状态摘要 + 进程列表 + 慢查询探测（探测不到给开启指引）。
 /// 只读，不改动服务器配置；入口在 InstanceAdminSection，容器实例与远程连接共用。

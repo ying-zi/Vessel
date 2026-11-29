@@ -954,7 +954,7 @@ final class DockerService {
     /// ⚠️ 与 `docker ps --format '{{json .}}'` 不同：compose ls 输出的是**单个 JSON 数组**
     /// （如 `[{"Name":"mysql","Status":"running(1)","ConfigFiles":"..."}]`，可能跨多行），
     /// 不能套用逐行 decodeLines（数组以 `[` 开头会被整行跳过 → 恒定为空）。
-    /// 这里先截取 `[...]` 按数组整体解析，再兜底 JSON Lines（兼容旧版 compose），两者都容忍混入的告警日志。
+    /// 先截取 `[...]` 按数组整体解析，再兜底 JSON Lines，两者都容忍混入的告警日志。
     private func decodeComposeRows(_ text: String) -> [DockerComposeRow] {
         if let open = text.firstIndex(of: "["), let close = text.lastIndex(of: "]"), open < close {
             let slice = String(text[open...close])
