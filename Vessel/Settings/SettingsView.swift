@@ -2,7 +2,7 @@ import SwiftUI
 
 /// 设置模块入口。底座设置 + 各模块注册的设置项 + 模块开关面板。
 struct SettingsView: View {
-    @AppStorage("com.lone.vessel.terminal.floating") private var floatingEnabled = true
+    @AppStorage("ltd.lone.vessel.terminal.floating") private var floatingEnabled = true
     @ObservedObject private var visibility = ModuleVisibility.shared
 
     /// 从注册表汇总可供用户开关的内容模块（排除恒开底座：设置页）。

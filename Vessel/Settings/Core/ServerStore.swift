@@ -5,8 +5,8 @@ final class ServerStore {
     static let shared = ServerStore()
 
     private let defaults: UserDefaults
-    private let serversKey = "com.lone.vessel.settings.servers.v1"
-    private let defaultKey = "com.lone.vessel.settings.defaultServer.v1"
+    private let serversKey = "ltd.lone.vessel.settings.servers.v1"
+    private let defaultKey = "ltd.lone.vessel.settings.defaultServer.v1"
 
     private(set) var servers: [Server] = []
     private(set) var defaultServerID: UUID?

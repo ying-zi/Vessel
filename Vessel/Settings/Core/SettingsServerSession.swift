@@ -46,7 +46,7 @@ final class SettingsServerSession: ServerSessionProviding {
     var defaultID: UUID? { store.defaultServerID }
 
     func credentialKey(for id: UUID) -> String {
-        "com.lone.vessel.server.\(id.uuidString)"
+        "ltd.lone.vessel.server.\(id.uuidString)"
     }
 
     func upsert(_ server: Server) {

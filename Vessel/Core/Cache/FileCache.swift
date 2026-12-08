@@ -19,7 +19,7 @@ final class FileCache {
 
     private let root: URL
     private let indexURL: URL
-    private let queue = DispatchQueue(label: "com.lone.vessel.filecache", qos: .utility)
+    private let queue = DispatchQueue(label: "ltd.lone.vessel.filecache", qos: .utility)
     private var entries: [String: CacheEntry] = [:] // key -> 条目
     private var loaded = false
 

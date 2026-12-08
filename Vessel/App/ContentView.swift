@@ -8,15 +8,15 @@ struct ContentView: View {
     @ObservedObject private var coordinator = ModuleCoordinator.shared
     /// 语言切换后重建内容区，让所有 L10n.t() 立即重算；sheet 宿主身份保持不变。
     @ObservedObject private var localization = LocalizationStore.shared
-    @AppStorage("com.lone.vessel.terminal.floating") private var floatingEnabled = true
+    @AppStorage("ltd.lone.vessel.terminal.floating") private var floatingEnabled = true
     @State private var selection: String = ""
     @ObservedObject private var terminal = TerminalSession.shared
     @State private var showTerminal = false
     @State private var showSettings = false
 
     // 悬浮终端按钮可拖动定位（避开右下角删除/搜索等控件），位置持久化；松手吸附左右边缘。
-    @AppStorage("com.lone.vessel.terminal.fab.offsetX") private var fabOffsetX: Double = 0
-    @AppStorage("com.lone.vessel.terminal.fab.offsetY") private var fabOffsetY: Double = 0
+    @AppStorage("ltd.lone.vessel.terminal.fab.offsetX") private var fabOffsetX: Double = 0
+    @AppStorage("ltd.lone.vessel.terminal.fab.offsetY") private var fabOffsetY: Double = 0
     /// 拖动中的实时位移：纯内存态，绝不写 @AppStorage。
     /// 之前每帧写 AppStorage（UserDefaults 同步落盘 + 全视图重建）是拖动剧烈闪烁抖动的根因。
     @State private var fabLiveOffset: CGSize = .zero

@@ -187,7 +187,7 @@ struct TerminalView: View {
     @State private var focusTick = 0
     /// 字号面板是否内联展开（不再用模态弹窗，避免遮挡键盘）。
     @State private var showFontPanel = false
-    @AppStorage("com.lone.vessel.terminal.fontSize") private var fontSize = 14.0
+    @AppStorage("ltd.lone.vessel.terminal.fontSize") private var fontSize = 14.0
     @State private var keyboardShown = true
 
     /// 默认仍用系统终端单例——ContentView / SettingsView 的现有调用不受影响。

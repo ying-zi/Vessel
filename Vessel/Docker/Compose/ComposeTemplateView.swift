@@ -10,7 +10,7 @@ final class ComposeTemplateStore: ObservableObject {
     @Published private(set) var customTemplates: [ComposeTemplate] = []
 
     private let defaults = UserDefaults.standard
-    private let storageKey = "com.lone.vessel.compose.custom.templates"
+    private let storageKey = "ltd.lone.vessel.compose.custom.templates"
 
     private init() { load() }
 

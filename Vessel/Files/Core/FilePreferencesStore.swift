@@ -5,10 +5,10 @@ import Foundation
 enum FilePreferencesStore {
     private static let defaults = UserDefaults.standard
     private enum Key {
-        static let viewMode = "com.lone.vessel.files.prefs.viewmode"
-        static let sortOrder = "com.lone.vessel.files.prefs.sortorder"
-        static let sortAscending = "com.lone.vessel.files.prefs.sortascending"
-        static let showHiddenFiles = "com.lone.vessel.files.prefs.showhidden"
+        static let viewMode = "ltd.lone.vessel.files.prefs.viewmode"
+        static let sortOrder = "ltd.lone.vessel.files.prefs.sortorder"
+        static let sortAscending = "ltd.lone.vessel.files.prefs.sortascending"
+        static let showHiddenFiles = "ltd.lone.vessel.files.prefs.showhidden"
     }
 
     static var viewMode: FileViewMode {

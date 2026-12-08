@@ -24,8 +24,8 @@ final class ContainerListModel: ObservableObject {
     @Published private(set) var errorMessage: String?
     @Published private(set) var availability: DockerAvailability?
 
-    @AppStorage("com.lone.vessel.docker.viewMode") var viewMode: ContainerViewMode = .cards
-    @AppStorage("com.lone.vessel.docker.filter") var filter: ContainerFilter = .all
+    @AppStorage("ltd.lone.vessel.docker.viewMode") var viewMode: ContainerViewMode = .cards
+    @AppStorage("ltd.lone.vessel.docker.filter") var filter: ContainerFilter = .all
     @Published var searchText = ""
 
     let service = DockerService.shared

@@ -3,7 +3,7 @@ import Foundation
 /// Files 模块私有：按服务器保存「默认访问目录」。
 /// 只存路径字符串，与服务器业务配置解耦；Key 前缀避免与其他模块冲突。
 enum DefaultDirectoryStore {
-    private static let prefix = "com.lone.vessel.files.defaultdir."
+    private static let prefix = "ltd.lone.vessel.files.defaultdir."
 
     static func path(for serverID: UUID) -> String? {
         UserDefaults.standard.string(forKey: prefix + serverID.uuidString)

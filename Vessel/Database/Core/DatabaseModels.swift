@@ -209,7 +209,7 @@ final class DatabaseConnectionStore: ObservableObject {
     static let shared = DatabaseConnectionStore()
 
     private let store = UserDefaults.standard
-    private let listKey = "com.lone.vessel.database.connections"
+    private let listKey = "ltd.lone.vessel.database.connections"
 
     @Published private(set) var connections: [DatabaseConnection] = []
 

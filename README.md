@@ -7,7 +7,7 @@
 - 语言：Swift / SwiftUI，iOS 26 Liquid Glass 设计语言
 - 最低部署：iOS 26.0
 - 依赖：Swift Package Manager（swift-nio-ssh、swift-crypto、SwiftTerm）
-- Bundle ID：`com.lone.vessel`
+- Bundle ID：`ltd.lone.vessel`
 - 本地化：中英双语，String Catalog + 内置中文包
 
 ## 模块
@@ -58,6 +58,10 @@ open Vessel.xcodeproj
 | `v` | `v1.0.0` | 正式构建 | 正式版本 |
 
 产物命名：`Vessel-<版本>-<构建时间UTC>-<channel>-unsigned.ipa`。未签名 IPA 可通过 AltStore / SideStore 侧载安装。
+
+## 开源协议
+
+本项目采用 [MIT License](LICENSE)，可自由使用、修改与分发。
 
 ## 文档
 

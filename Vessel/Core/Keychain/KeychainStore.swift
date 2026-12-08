@@ -3,7 +3,7 @@ import Security
 
 /// 根 Core 提供的密钥/凭证存储能力。只按 key 存字符串，不理解服务器业务。
 enum KeychainStore {
-    private static let service = "com.lone.vessel.credential"
+    private static let service = "ltd.lone.vessel.credential"
 
     enum KeychainError: LocalizedError {
         case saveFailed(OSStatus)

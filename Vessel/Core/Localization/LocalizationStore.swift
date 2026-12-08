@@ -25,8 +25,8 @@ final class LocalizationStore: ObservableObject {
 
     private let defaults = UserDefaults.standard
     private let kvs = NSUbiquitousKeyValueStore.default
-    private let currentIDKey = "com.lone.vessel.locale.id"
-    private let cloudSyncKey = "com.lone.vessel.locale.icloudsync"
+    private let currentIDKey = "ltd.lone.vessel.locale.id"
+    private let cloudSyncKey = "ltd.lone.vessel.locale.icloudsync"
     private let packsDirName = "LanguagePacks"
 
     private var cancellable: AnyCancellable?

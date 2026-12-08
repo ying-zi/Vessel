@@ -3,8 +3,8 @@ import Foundation
 /// 终端相关偏好：全局记忆，不按服务器区分。
 enum TerminalPreferences {
     private static let defaults = UserDefaults.standard
-    private static let floatingKey = "com.lone.vessel.terminal.floating"
-    private static let fontSizeKey = "com.lone.vessel.terminal.fontSize"
+    private static let floatingKey = "ltd.lone.vessel.terminal.floating"
+    private static let fontSizeKey = "ltd.lone.vessel.terminal.fontSize"
 
     /// 悬浮终端按钮是否显示。默认开。
     static var floatingEnabled: Bool {

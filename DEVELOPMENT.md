@@ -15,7 +15,7 @@
 |---|---|
 | 语言 / UI | Swift / SwiftUI，iOS 26 Liquid Glass 设计语言 |
 | 最低系统 | iOS 26.0 |
-| Bundle ID | `com.lone.vessel` |
+| Bundle ID | `ltd.lone.vessel` |
 | 依赖（SPM） | swift-nio-ssh、swift-crypto、SwiftTerm |
 | 凭据存储 | iOS 钥匙串，密码永不落明文、不进命令行 |
 | 本地化 | 英文为源语言，String Catalog + 内置中文包 + 用户自定义包 |
@@ -45,7 +45,7 @@
 | 1 | `.moduleFocus(TabModule)` | 单模块全屏 |
 | ≥2 | `.tabs` | 正常 TabView |
 
-`ModuleVisibility`（单例，`App/TabRegistry.swift`）管理开关，持久化前缀 `com.lone.vessel.module.enabled.`。`ModuleID` 为 `docker` / `database` / `files` / `settings`，其中 `settings.isCore = true` 恒开。
+`ModuleVisibility`（单例，`App/TabRegistry.swift`）管理开关，持久化前缀 `ltd.lone.vessel.module.enabled.`。`ModuleID` 为 `docker` / `database` / `files` / `settings`，其中 `settings.isCore = true` 恒开。
 
 ### 3.2 可插拔机制
 

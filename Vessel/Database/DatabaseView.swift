@@ -2047,7 +2047,7 @@ final class QueryHistoryStore: ObservableObject {
     @Published private(set) var entries: [QueryHistoryEntry] = []
 
     private let defaults = UserDefaults.standard
-    private let storageKey = "com.lone.vessel.database.query.history"
+    private let storageKey = "ltd.lone.vessel.database.query.history"
     private let maxCount = 50
 
     private init() { load() }

@@ -26,7 +26,7 @@ final class ModuleVisibility: ObservableObject {
     static let shared = ModuleVisibility()
 
     private let store = UserDefaults.standard
-    private let keyPrefix = "com.lone.vessel.module.enabled."
+    private let keyPrefix = "ltd.lone.vessel.module.enabled."
 
     /// 当前启用的模块集合。
     @Published private(set) var enabled: Set<ModuleID> = []
